@@ -1,0 +1,312 @@
+/* ================================================================
+   AVTOBREND — «RACING» стиль. Подключается последним и только
+   перекрашивает/украшает сайт, структуру не трогает.
+   Палитра: чёрный карбон, гоночный красный, «титановый» светлый фон
+   (вместо белого), жёлтый — только маленькие акценты.
+   ================================================================ */
+:root {
+  --bg: #D5D1C9;          /* титан / бетон — вместо белого */
+  --paper: #EAE6DF;       /* «кость» для карточек */
+  --soft: #C2BDB4;
+  --ink: #0B0B0B;
+  --ink-2: #3D3A36;
+  --line: #0B0B0B;
+  --blue: #D90A0A;        /* гоночный красный */
+  --blue-d: #8E0000;
+  --night: #0B0B0B;
+  --checker: repeating-conic-gradient(#0B0B0B 0 25%, #EAE6DF 0 50%) 0 0 / 14px 14px;
+  --carbon: repeating-linear-gradient(45deg, #ffffff07 0 2px, transparent 2px 6px), repeating-linear-gradient(-45deg, #00000040 0 2px, transparent 2px 6px);
+}
+:root[data-theme=dark] {
+  --bg: #0A0A0A; --paper: #151515; --soft: #262626;
+  --ink: #F2EFEA; --ink-2: #A39E97; --line: #F2EFEA;
+  --blue: #FF1A0F; --night: #000;
+}
+
+/* ---------- фон: скоростные линии + зерно ---------- */
+body {
+  background:
+    linear-gradient(115deg, transparent 0 62%, rgba(217,10,10,.10) 62% 64%, transparent 64% 66%, rgba(217,10,10,.06) 66% 67%, transparent 67%),
+    repeating-linear-gradient(115deg, rgba(0,0,0,.035) 0 1px, transparent 1px 22px),
+    var(--bg);
+  background-attachment: fixed;
+}
+[data-theme=dark] body {
+  background:
+    radial-gradient(900px 520px at 85% -10%, rgba(255,26,15,.22), transparent 60%),
+    var(--carbon), var(--bg);
+  background-attachment: fixed;
+}
+body::after {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 5000; opacity: .07; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+[data-theme=dark] body::after { mix-blend-mode: screen; opacity: .05; }
+::selection { background: var(--blue); color: #fff; }
+::-webkit-scrollbar-thumb { background: var(--blue); }
+
+/* ---------- шапка: всегда чёрный карбон + гоночная полоса ---------- */
+.hdr {
+  --ink: #F2EFEA; --bg: #0B0B0B; --soft: #262626; --paper: #151515; --line: #F2EFEA;
+  color: var(--ink);
+  background: var(--carbon), rgba(11,11,11,.92) !important;
+  border-bottom: 0; box-shadow: 0 3px 0 var(--blue), 0 6px 0 #0B0B0B, 0 7px 0 var(--blue);
+}
+.hdr .nav a.active, .hdr .lang-sw button.on { background: var(--blue); color: #fff; }
+.hdr .nav-add { border-color: var(--blue); }
+.hdr .theme-b { border-color: #F2EFEA55; }
+.logo { font-style: italic; letter-spacing: -0.04em; }
+.logo b { background: none !important; color: var(--blue) !important; -webkit-text-fill-color: currentColor; position: relative; }
+.logo::after { content: ''; display: inline-block; width: 26px; height: 10px; margin-left: 8px; vertical-align: middle; transform: skewX(-25deg);
+  background: linear-gradient(90deg, var(--blue) 0 30%, transparent 30% 40%, var(--blue) 40% 60%, transparent 60% 70%, var(--blue) 70%); }
+
+/* ---------- заголовки ---------- */
+.mega .hl, .hl { background: none !important; color: var(--blue) !important; -webkit-text-fill-color: currentColor; animation: none; font-style: italic; }
+.mega .outline { -webkit-text-stroke-color: var(--ink); }
+.h2 { font-style: italic; }
+.h2::after { content: ''; display: block; width: 120px; height: 8px; margin-top: 14px; transform: skewX(-30deg); background: var(--checker); }
+.h2.related-h::after { width: 80px; }
+.kicker { background: var(--ink); color: var(--bg); border-color: var(--ink); animation: none; }
+.kicker::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); margin-right: 8px; vertical-align: 1px; animation: pulse 1.2s infinite; }
+
+/* ---------- кнопки ---------- */
+.btn-primary { background: linear-gradient(135deg, var(--blue), var(--blue-d)); border-color: var(--ink); color: #fff; }
+.btn-primary:hover { box-shadow: 5px 5px 0 var(--ink); }
+.btn { border-radius: 14px 4px 14px 4px; }
+.btn-yellow { background: var(--ink); color: var(--bg); }
+
+/* ---------- карточки: асимметричные углы + номер-«борт» ---------- */
+.card { border-radius: 6px 30px 6px 30px; }
+.card:hover { box-shadow: 8px 8px 0 var(--blue); transform: translate(-4px, -4px); }
+.card-img { border-radius: 0; }
+.card-img::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: linear-gradient(90deg, var(--blue) 0 60%, var(--ink) 60% 64%, var(--blue) 64% 72%, transparent 72%); }
+.card-year { font-style: italic; color: var(--paper); -webkit-text-stroke: 0; text-shadow: 3px 3px 0 var(--blue); }
+.tag { background: var(--blue) !important; color: #fff !important; border-color: #0B0B0B; transform: skewX(-12deg); border-radius: 4px; }
+.card-brand { color: var(--blue); }
+.card-title { font-style: italic; }
+.chips span { background: var(--soft); }
+.heart { background: var(--paper); }
+.mini.on { background: var(--blue); color: #fff; border-color: var(--blue); }
+[data-theme=dark] .mini.on { color: #fff; }
+
+/* ---------- hero ---------- */
+.mos { border-radius: 4px 26px 4px 26px; }
+.mos span { transform: skewX(-10deg); border-radius: 4px; background: var(--ink); color: var(--bg); }
+.hero-sticker { background: var(--blue); color: #fff; border: 3px solid var(--ink); box-shadow: 0 0 0 6px var(--bg), 0 0 0 8px var(--blue); }
+[data-theme=dark] .hero-sticker { color: #fff; }
+.stats b { font-style: italic; color: var(--ink); }
+.stats div { border-left: 4px solid var(--blue); padding-left: 14px; }
+
+/* ---------- бегущая строка = клетчатый флаг ---------- */
+.marquee { background: var(--night); color: var(--paper); position: relative; border-block: 0; padding: 14px 0; }
+.marquee::before, .marquee::after { content: ''; position: absolute; left: 0; right: 0; height: 14px; background: repeating-conic-gradient(#0B0B0B 0 25%, #F2EFEA 0 50%) 0 0 / 14px 14px; }
+.marquee::before { top: 0; } .marquee::after { bottom: 0; }
+.marquee-track { font-style: italic; }
+
+/* ---------- тёмные секции, шаги ---------- */
+.sec-dark { background: var(--carbon), var(--night); }
+.sec-blue { background: linear-gradient(120deg, var(--blue) 0 70%, var(--blue-d) 70%); }
+.step { border-radius: 4px 26px 4px 26px; }
+.step:hover { background: var(--blue); border-color: var(--blue); transform: skewX(-3deg); }
+.step-n { color: var(--blue); font-style: italic; -webkit-text-stroke: 0; }
+.step:hover .step-n { color: #0B0B0B; }
+
+/* ---------- формы, фильтры, сегменты ---------- */
+.input, .seg, .panel, .modal { background: var(--paper); }
+.seg button.on, .days button.on, .slots button.on { background: var(--blue) !important; color: #fff !important; }
+input[type=range] { accent-color: var(--blue); }
+.calc-out { background: var(--carbon), var(--night); color: #F2EFEA; }
+.calc-out .muted { color: #F2EFEA99 !important; }
+.calc-out strong, .calc-out b { color: var(--blue); }
+[data-theme=dark] .calc-out { color: #F2EFEA; }
+.strip-i.on { background: var(--blue); color: #fff; }
+[data-theme=dark] .strip-i.on { color: #fff; }
+.eta { background: var(--blue); color: #fff; }
+[data-theme=dark] .eta { color: #fff; }
+.order-row.on { background: var(--blue); color: #fff; }
+.order-row.on .muted { color: #fffc !important; }
+.mk-shop { background: var(--blue); color: #fff; }
+.badge { background: var(--blue); }
+
+/* ---------- старт: выбор языка ---------- */
+.gate { background: var(--carbon), #0B0B0B; }
+.gate::before { content: ''; position: absolute; inset: auto -10% 18% -10%; height: 120px; transform: rotate(-8deg); background: linear-gradient(90deg, transparent, var(--blue) 20% 80%, transparent); opacity: .85; }
+.gate::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 18px; background: repeating-conic-gradient(#0B0B0B 0 25%, #F2EFEA 0 50%) 0 0 / 18px 18px; }
+.gate-bg { -webkit-text-stroke-color: rgba(255,255,255,.10); font-style: italic; }
+.gate .logo b { color: var(--blue) !important; }
+.gate-btn { background: #EAE6DF; border-radius: 6px 30px 6px 30px; }
+.gate-btn:hover { background: var(--blue); color: #fff; box-shadow: 6px 6px 0 #F2EFEA; }
+
+/* ---------- подвал ---------- */
+.ftr { position: relative; background: var(--carbon), var(--night); }
+.ftr::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 18px; background: repeating-conic-gradient(#0B0B0B 0 25%, #F2EFEA 0 50%) 0 0 / 18px 18px; }
+.ftr-big { font-style: italic; }
+.ftr-big b { color: var(--blue); }
+.toast { border-color: var(--blue); box-shadow: 6px 6px 0 var(--blue); }
+
+/* ---------- плавающие кнопки ---------- */
+.fab-main { background: var(--blue); }
+
+@media (max-width: 980px) {
+  .hdr .nav { background: #0B0B0B; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* FIX: бегущая строка (margin:-20px) давала горизонтальную прокрутку на главной */
+html, body { overflow-x: clip; }
+/* FIX: на телефоне полоски у логотипа переносились на вторую строку */
+.logo { white-space: nowrap; }
+@media (max-width: 600px) { .logo::after { display: none; } }
+
+/* ---------- админ-панель ---------- */
+.admin-login { max-width: 440px; display: grid; gap: 14px; }
+.admin-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 36px; }
+.admin-list { display: grid; gap: 12px; margin-top: 20px; }
+.admin-row { display: grid; gap: 4px; font-size: 15px; }
+.admin-row a { color: var(--blue); font-weight: 700; }
+.admin-type { font-family: var(--display); font-style: italic; font-weight: 800; font-size: 14px; color: var(--blue); }
+.admin-bar { margin-top: 10px; }
+/* FIX: на ноутбуках (981–1320px) пункты меню переносились на две строки */
+.nav a { white-space: nowrap; }
+@media (min-width: 981px) and (max-width: 1320px) { .nav { gap: 2px; } .nav a { padding-left: 10px; padding-right: 10px; font-size: 13px; } .hdr-in { gap: 12px; } }
+@media (min-width: 981px) and (max-width: 1120px) { .logo::after { display: none; } .nav a { padding-left: 8px; padding-right: 8px; font-size: 12.5px; } .lang-sw button { padding-left: 9px; padding-right: 9px; } .hdr-in { gap: 8px; } }
+
+/* FIX: кнопки +/− карты вылезали поверх шапки сайта */
+.leaflet-container { isolation: isolate; }
+/* FIX: в тёмной теме буквы «AB» на метке шоурума были чёрными */
+[data-theme=dark] .mk-shop { color: #fff; }
+/* заглушка, если картинки карты не загрузились */
+.leaflet-container:has(.map-fallback) { background-color: #e8e4dc;
+  background-image: linear-gradient(#cfc9be 2px, transparent 2px), linear-gradient(90deg, #cfc9be 2px, transparent 2px), linear-gradient(35deg, transparent 49.6%, #d9d3c8 49.6% 50.4%, transparent 50.4%);
+  background-size: 90px 90px, 90px 90px, 260px 260px; }
+[data-theme=dark] .leaflet-container:has(.map-fallback) { background-color: #1b1b1b;
+  background-image: linear-gradient(#2b2b2b 2px, transparent 2px), linear-gradient(90deg, #2b2b2b 2px, transparent 2px), linear-gradient(35deg, transparent 49.6%, #262626 49.6% 50.4%, transparent 50.4%); }
+.map-fallback { position: absolute; left: 12px; right: 12px; top: 12px; z-index: 450; pointer-events: none; display: flex; justify-content: center; }
+.map-fallback p { max-width: 520px; margin-left: 40px; padding: 8px 14px; font-size: 13px; line-height: 1.4; border-radius: 10px; background: #0B0B0Bdd; color: #F2EFEA; }
+
+/* 404 */
+.nf { text-align: left; min-height: 60vh; }
+.nf-code { font-family: var(--display); font-weight: 900; font-style: italic; font-size: clamp(90px, 18vw, 200px); line-height: .9; color: var(--blue); text-shadow: 6px 6px 0 var(--ink); }
+.nf .lead { margin: 14px 0 26px; }
+
+/* FIX: на телефоне кнопки языка, меню и ссылки меню — удобного размера для пальца (≥ 44px) */
+@media (max-width: 980px) {
+  .burger { min-width: 44px; min-height: 44px; display: grid; place-items: center; }
+  .lang-sw button { min-height: 40px; min-width: 42px; }
+  .nav.open a, .nav a { min-height: 44px; display: flex; align-items: center; }
+}
+.eta .eta-slot { font-size: clamp(20px, 3vw, 28px); }
+@media (max-width: 600px) { .eta { flex-wrap: wrap; padding: 10px 18px; font-size: 15px; } }
+.admin-filter { margin: 4px 0 6px; width: max-content; max-width: 100%; }
+.admin-status { display: grid; gap: 8px; margin-top: 8px; padding-top: 10px; border-top: 2px dashed var(--soft); }
+.admin-status .seg { flex-wrap: wrap; border-radius: 14px; }
+.admin-status .seg button, .admin-lead button { font-size: 13px; padding: 8px 12px; }
+.admin-driver { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; }
+@media (max-width: 600px) { .admin-driver { grid-template-columns: 1fr; } }
+.admin-lead { margin-top: 8px; width: max-content; }
+
+/* строка согласия и страница политики */
+.consent { font-size: 12.5px; line-height: 1.45; color: var(--ink-2); margin-top: 8px; text-align: center; }
+.consent a { text-decoration: underline; }
+.privacy { max-width: 820px; }
+.privacy-s { margin-top: 26px; }
+.privacy-s h2 { font-family: var(--display); font-style: italic; font-size: 20px; margin-bottom: 6px; }
+.privacy-s p { font-size: 16.5px; line-height: 1.6; }
+.privacy-s a, .ftr a[href^="tel"], .ftr a[href^="mailto"] { text-decoration: underline; }
+.ftr-social { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; font-weight: 700; }
+.ftr-social a:hover { color: var(--blue); }
+#how { scroll-margin-top: 84px; }
+@media (max-width: 980px) { .ftr-links a { display: inline-flex; align-items: center; min-height: 44px; } }
+.admin-who { font-size: 16px; margin-top: 4px; }
+.admin-helper-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: start; margin: 14px 0; }
+.admin-helper-form .err { grid-column: 1 / -1; }
+@media (max-width: 600px) { .admin-helper-form { grid-template-columns: 1fr; } }
+.admin-helper { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.admin-helper .mini { margin-left: auto; flex: 0 0 auto; }
+.admin-log { display: grid; gap: 6px; margin-top: 14px; font-size: 15px; }
+
+/* статус продажи */
+.tag.tag-busy { background: #0B0B0B !important; color: #fff !important; border-color: var(--blue); }
+.sale-note { padding: 12px 16px; border-radius: 12px; border: 2px solid var(--ink); background: var(--soft); font-weight: 700; text-align: center; }
+.strip-i.busy { opacity: .55; }
+.admin-thumb { width: 64px; height: 40px; object-fit: cover; border-radius: 4px; background: #0B0B0B; }
+.admin-sale { margin-left: auto; width: auto; min-width: 150px; }
+.btn[disabled] { cursor: not-allowed; opacity: .7; }
+/* FIX: «AVTOBREND» в подвале шире, чем было «AUTODRIVE», — обрезался справа */
+.ftr-big { font-size: clamp(40px, 13.8vw, 236px); white-space: nowrap; padding-right: .08em; }
+/* FIX: подвал — надпись теперь SVG и подгоняется под ширину сама (шрифт Unbounded шире запасного) */
+svg.ftr-big { display: block; width: 100%; height: auto; overflow: visible; padding: 0; font-size: initial; }
+svg.ftr-big text { font-family: var(--display); font-weight: 900; font-style: italic; font-size: 160px; letter-spacing: -0.04em; fill: #F2EFEA; }
+svg.ftr-big .ftr-red { fill: var(--blue); }
+
+/* FIX: «+» в вопросах (FAQ) был смещён вниз и слишком толстым (символ шрифта) — рисуем линиями, ровно по центру */
+.faq-i button b.faq-ic { position: relative; font-size: 0; transition: background .2s, border-color .2s, transform .25s; }
+.faq-i button b.faq-ic::before, .faq-i button b.faq-ic::after { content: ''; position: absolute; left: 50%; top: 50%; width: 20px; height: 3px; border-radius: 2px; background: currentColor; transform: translate(-50%, -50%); transition: transform .25s; }
+.faq-i button b.faq-ic::after { transform: translate(-50%, -50%) rotate(90deg); }
+.faq-i.open button b.faq-ic::after { transform: translate(-50%, -50%) rotate(0deg); }
+.faq-i button:hover b.faq-ic { border-color: var(--blue); color: var(--blue); }
+.faq-i.open button b.faq-ic, .faq-i.open button:hover b.faq-ic { background: var(--blue); border-color: var(--blue); color: #fff; }
+.faq-i button span { flex: 1; min-width: 0; }
+@media (max-width: 600px) { .faq-i button b.faq-ic { width: 44px; height: 44px; flex-basis: 44px; } .faq-i button b.faq-ic::before, .faq-i button b.faq-ic::after { width: 16px; } }
+
+/* FIX: длинный текст кнопок на узких телефонах переносится, а не обрезается */
+.btn-block, .btn-lg { white-space: normal; text-align: center; line-height: 1.25; }
+@media (max-width: 600px) { .btn { white-space: normal; text-align: center; line-height: 1.25; } }
+/* FIX: стикер на главной не выходит за край экрана; длинное «БЕСПЛАТНО» — мельче */
+.hero-sticker { right: -10px; }
+.hero-sticker.long { font-size: 12px; }
+@media (max-width: 980px) { .hero-sticker { right: -2px; } .hero-sticker.long { font-size: 9px; } }
+/* FIX: внизу страницы плавающие кнопки (↑ 📞 💬 и AI) не закрывают содержимое */
+.ftr { padding-bottom: 110px; }
+/* значки «+» в вопросах — левее колонки плавающих кнопок, чтобы они не перекрывались */
+@media (max-width: 1400px) { .faq-i button { padding-right: 70px; } }
+@media (max-width: 600px) { .faq-i button { padding-right: 62px; } }
+
+/* уведомления в Telegram на странице отслеживания */
+.btn-tg { background: #229ED9; border-color: #229ED9; color: #fff; flex-direction: column; gap: 2px; }
+.btn-tg small { font-weight: 600; font-size: 12px; opacity: .9; }
+.btn-tg:hover { box-shadow: 4px 4px 0 var(--ink); }
+.tg-on { padding: 10px 14px; border-radius: 12px; background: #229ED918; border: 1.5px solid #229ED9; font-weight: 700; font-size: 14px; }
+.tg-badge { margin-left: 10px; padding: 2px 8px; border-radius: 99px; background: #229ED9; color: #fff; font-size: 11px; font-style: normal; vertical-align: 2px; }
+/* FIX: на телефоне номер в блоке водителя/магазина рассыпался по строкам */
+.driver { flex-wrap: wrap; }
+.driver b { white-space: nowrap; }
+.driver > div:nth-child(2) { flex: 1 1 auto; min-width: 0; }
+@media (max-width: 600px) { .driver .btn { flex: 1 1 100%; } }
+
+/* ================= Telegram Mini App ================= */
+/* нижнее меню как в приложении */
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 950; display: grid; grid-template-columns: repeat(5, 1fr);
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); background: rgba(11,11,11,.96); border-top: 3px solid var(--blue);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.tabbar a { position: relative; display: grid; justify-items: center; gap: 3px; padding: 6px 2px; border-radius: 12px; color: #A39E97; font-size: 10.5px; font-weight: 700; line-height: 1.1; text-align: center; min-height: 48px; }
+.tabbar a span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tabbar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.tabbar a.active { color: #fff; background: #ffffff10; }
+.tabbar a.active svg { stroke: var(--blue); }
+.tabbar a.active::before { content: ''; position: absolute; top: -9px; left: 30%; right: 30%; height: 3px; border-radius: 0 0 3px 3px; background: #fff; }
+.tabbar i { position: absolute; top: 2px; left: calc(50% + 6px); min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: var(--blue); color: #fff; font-size: 10px; font-style: normal; display: grid; place-items: center; }
+
+/* в Telegram: шапка компактнее, бургер-меню не нужно (есть нижнее), кнопки над нижним меню */
+.in-tg .hdr .burger, .in-tg .hdr .nav { display: none !important; }
+.in-tg .hdr-in { padding-top: 8px; padding-bottom: 8px; }
+.in-tg .logo { font-size: 20px; }
+.in-tg body, .in-tg #root { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+.in-tg .fab { bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
+.in-tg .fab-b[href^="tel"] { display: none; }
+.in-tg .ai-fab { bottom: calc(84px + env(safe-area-inset-bottom)); }
+.in-tg .ai-panel { bottom: calc(150px + env(safe-area-inset-bottom)); }
+.in-tg .toast { bottom: calc(90px + env(safe-area-inset-bottom)) !important; }
+.in-tg .ftr { padding-bottom: 40px; }
+.in-tg .gate { display: none; }
+@media (max-width: 700px) { .in-tg .ai-panel { bottom: 0; z-index: 1001; } }
+/* в Telegram нажатия без синей подсветки и без выделения текста на кнопках */
+.in-tg a, .in-tg button { -webkit-tap-highlight-color: transparent; }
+.in-tg button, .in-tg .btn, .in-tg .tabbar { -webkit-user-select: none; user-select: none; }
+
+/* кнопка «номер из Telegram» в форме доставки */
+.tg-phone { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; padding: 6px 12px; border-radius: 99px; background: #229ED9; color: #fff; font-size: 13px; font-weight: 700; }
+.in-tg .fab-b { width: 46px; height: 46px; font-size: 19px; }
+.in-tg .ai-fab-ic { width: 38px; height: 38px; }

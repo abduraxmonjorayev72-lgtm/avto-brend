@@ -1,0 +1,64 @@
+:root[data-theme=dark]{--bg:#0a0a0a;--paper:#161616;--ink:#f5f5f5;--ink-2:#a6a6a6;--line:#f5f5f5;--soft:#262626;--yellow:#ffc629;--blue:#ff1e12}
+[data-theme=dark] .hdr{background:rgba(10,10,10,.82)}
+[data-theme=dark] .card,[data-theme=dark] .step,[data-theme=dark] blockquote{background:var(--paper)}
+[data-theme=dark] .input,[data-theme=dark] .seg{background:var(--paper);color:var(--ink)}
+body{background:radial-gradient(900px 500px at 8% -5%,rgba(225,6,0,.14),transparent 60%),radial-gradient(800px 500px at 100% 10%,rgba(120,0,0,.12),transparent 60%),var(--bg);background-attachment:fixed;transition:background .3s,color .3s}
+::selection{background:var(--blue);color:#fff}
+::-webkit-scrollbar{width:11px}::-webkit-scrollbar-thumb{background:var(--blue);border-radius:9px}
+.hdr{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(243,243,241,.8)}
+.logo b{background:linear-gradient(90deg,var(--blue),#ff5a36);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hl{background:linear-gradient(90deg,var(--blue),#ff5a36,#8a0000,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200%;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:200% 0}}
+.kicker{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+.card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;overflow:hidden}
+.card:hover{transform:translateY(-8px) rotate(-.4deg);box-shadow:0 24px 50px -18px rgba(225,6,0,.4)}
+.card-img{overflow:hidden;background:#0b0c11}
+.card-img img{transition:transform .6s cubic-bezier(.2,.8,.2,1);width:100%;aspect-ratio:16/10;object-fit:cover}
+.card:hover .card-img img{transform:scale(1.08)}
+.tag{background:linear-gradient(135deg,#ffc629,#ff8a00)!important;color:#111!important}
+.btn-primary{background:linear-gradient(135deg,var(--blue),#8a0000);color:#fff;position:relative;overflow:hidden}
+.btn-primary::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.btn-primary:hover::after{transform:translateX(120%)}
+.brand-sec{padding-bottom:0}
+.brand-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.brand-chip{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border:2px solid var(--ink);border-radius:999px;font-weight:800;background:var(--paper);transition:.2s}
+.brand-chip i{font-style:normal;background:var(--yellow);color:#111;border-radius:99px;padding:0 9px;font-size:13px}
+.brand-chip:hover{background:var(--blue);color:#fff;transform:translateY(-4px) rotate(-2deg)}
+.filters{flex-wrap:wrap;gap:12px}
+.found{margin:6px 0 18px}
+.theme-b{font-size:20px;width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);margin-left:8px;transition:transform .3s}
+.theme-b:hover{transform:rotate(25deg) scale(1.1)}
+.fab{position:fixed;right:20px;bottom:20px;display:flex;flex-direction:column;gap:10px;z-index:60}
+.fab-b{width:52px;height:52px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);display:grid;place-items:center;font-size:22px;box-shadow:3px 3px 0 var(--ink);animation:pop .3s}
+.fab-main{background:var(--blue);color:#fff}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);display:grid;place-items:center;z-index:100;padding:16px}
+.modal{position:relative;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:var(--r);padding:30px;width:min(440px,100%);display:grid;gap:14px;animation:pop .25s}
+.modal h3{font-family:var(--display);font-size:20px;padding-right:30px}
+.modal-x{position:absolute;right:14px;top:12px;font-size:22px}
+
+/* ===== FIX: тёмная тема — элементы с фоном var(--ink) становились белыми с белым текстом ===== */
+:root{--night:#0b0b0b}
+:root[data-theme=dark]{--night:#000}
+.sec-dark,.ftr,.marquee,.toast,.demo-badge,.btn-dark{background:var(--night)}
+.mos,.card-img,.detail-img{background:var(--night)}
+[data-theme=dark] .sec-dark,[data-theme=dark] .ftr{border-top:1px solid #ffffff1f}
+[data-theme=dark] .nav a.active,[data-theme=dark] .lang-sw button.on,[data-theme=dark] .seg button.on,
+[data-theme=dark] .days button.on,[data-theme=dark] .slots button.on{background:var(--ink);color:var(--bg)}
+[data-theme=dark] .btn-dark{border-color:var(--ink)}
+/* жёлтые плашки — в тёмной теме текст всегда тёмный */
+[data-theme=dark] .btn-yellow,[data-theme=dark] .nav a.nav-add.active,[data-theme=dark] .nav-add:hover,[data-theme=dark] .hero-sticker,
+[data-theme=dark] .mini.on,[data-theme=dark] .calc-out,[data-theme=dark] .strip-i.on,[data-theme=dark] .mk-shop,
+[data-theme=dark] .eta,[data-theme=dark] .order-row.on,[data-theme=dark] .drop:hover,[data-theme=dark] .gate-btn:hover{color:#111}
+[data-theme=dark] .calc-out .muted,[data-theme=dark] .order-row.on .muted{color:#333}
+[data-theme=dark] .heart.on{background:#3a1518}
+[data-theme=dark] .mini.danger:hover{background:#3a1518}
+
+/* ===== FIX: высокая плитка в hero обрезала SVG-картинку ===== */
+.mos-1 img{object-fit:contain}
+/* ===== FIX: кнопки действий на телефоне сжимались в «кружки» ===== */
+.mini{flex:1 1 auto;white-space:nowrap}
+/* ===== FIX: нечётное число характеристик оставляло пустую чёрную ячейку ===== */
+.specs div:last-child:nth-child(odd){grid-column:1 / -1}
+.related-h{margin-bottom:28px}

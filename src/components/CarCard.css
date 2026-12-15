@@ -1,0 +1,26 @@
+/* значок количества фото на карточке */
+.card-photos { position: absolute; left: 14px; bottom: 14px; padding: 3px 10px; border-radius: 99px; background: #0B0B0Bcc; color: #F2EFEA; font-size: 12px; font-weight: 800; }
+
+/* Страница машины: галерея с миниатюрами */
+.detail-media { display: grid; gap: 10px; min-width: 0; }
+.dg-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; background: #0B0B0Bb3; color: #fff; font-size: 28px; line-height: 1; display: grid; place-items: center; }
+.dg-nav:hover { background: var(--blue); }
+.dg-nav.prev { left: 12px; } .dg-nav.next { right: 12px; }
+.dg-thumbs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px; }
+.dg-thumbs button { flex: 0 0 96px; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; border: 2px solid transparent; opacity: .65; background: #0B0B0B; }
+.dg-thumbs button.on { border-color: var(--blue); opacity: 1; }
+.dg-thumbs img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Форма «Добавить авто»: несколько фото */
+.add-photos { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.ph-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.ph { position: relative; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; background: #0B0B0B; border: 2px solid transparent; }
+.ph.main { border-color: var(--blue); }
+.ph img { width: 100%; height: 100%; object-fit: cover; }
+.ph-main { position: absolute; left: 4px; bottom: 4px; padding: 1px 7px; border-radius: 99px; background: var(--blue); color: #fff; font-size: 11px; font-weight: 800; }
+.ph-del, .ph-star { position: absolute; top: 4px; width: 26px; height: 26px; border-radius: 50%; background: #0B0B0Bcc; color: #fff; font-size: 12px; display: grid; place-items: center; }
+.ph-del { right: 4px; } .ph-star { left: 4px; }
+.ph-del:hover { background: var(--blue); } .ph-star:hover { background: var(--yellow); color: #111; }
+.ph-add { display: grid; place-items: center; text-align: center; padding: 6px; background: var(--soft); border: 2px dashed var(--ink); font-size: 12px; font-weight: 800; cursor: pointer; }
+.ph-add:hover { background: var(--ink); color: var(--bg); }
+.dg-count { position: absolute; right: 12px; bottom: 12px; padding: 4px 11px; border-radius: 99px; background: #0B0B0Bcc; color: #F2EFEA; font-size: 13px; font-weight: 800; }
