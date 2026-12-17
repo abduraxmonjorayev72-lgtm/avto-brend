@@ -3,7 +3,8 @@
 // Ответ отдаётся потоком (по кусочкам), поэтому текст появляется в чате сразу.
 
 import { buildSystemPrompt, compactCatalog, cleanMessages, LIMITS } from '../shared/aiPrompt.js'
-import { limited, limitedUser } from './_lib.js'
+import { limited, limitedUser, hasKV } from './_lib.js'
+import { listCars } from './_catalog.js'
 import { getUsdRate } from './rate.js'
 
 const API_URL = process.env.AI_API_URL || 'https://api.anthropic.com/v1/messages'
@@ -72,7 +73,10 @@ export default async function handler(req, res) {
   const lang = ['uz', 'ru', 'en'].includes(body.lang) ? body.lang : 'ru'
   const messages = cleanMessages(body.messages)
   if (!messages.length) return fail(400, 'empty')
-  const system = buildSystemPrompt(compactCatalog(body.catalog, lang), lang, (await getUsdRate()).rate)
+  // Каталог для AI берём на сервере (цены из браузера могли подменить); без базы — то, что прислал сайт
+  let catalog = body.catalog
+  if (hasKV()) { try { catalog = (await listCars()).filter((c) => c.sale !== 'sold') } catch (e) { console.error(e) } }
+  const system = buildSystemPrompt(compactCatalog(catalog, lang), lang, (await getUsdRate()).rate)
 
   const ctrl = new AbortController()
   const timer = setTimeout(() => ctrl.abort(), 90_000)

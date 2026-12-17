@@ -151,19 +151,8 @@ const TASHKENT = { uz: 'Toshkent', ru: 'Ташкент', en: 'Tashkent' }
 export const cityOf = (c, lang = 'uz') => (c?.city && String(c.city).trim()) || TASHKENT[lang] || TASHKENT.uz
 export const uzs = (n) => '≈ ' + Math.round((n * RATE) / 1000).toLocaleString('en-US').replace(/,/g, ' ') + ' 000 UZS'
 
-// Расстояние между двумя точками по прямой (формула гаверсинуса), км
-export function distanceKm(a, b) {
-  const R = 6371, rad = (d) => (d * Math.PI) / 180
-  const dLat = rad(b.lat - a.lat), dLng = rad(b.lng - a.lng)
-  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2
-  return 2 * R * Math.asin(Math.sqrt(h))
-}
-
-// Стоимость доставки: 20 км бесплатно, дальше $0.8 за км (по дороге ≈ ×1.3 от прямой)
-export function deliveryCost(km) {
-  const road = km * 1.3
-  return road <= 20 ? 0 : Math.round((road - 20) * 0.8)
-}
+// Расстояние и стоимость доставки — общий код с сервером (shared/pricing.js)
+export { distanceKm, deliveryCost, roadKm } from '../shared/pricing.js'
 
 // Аннуитетный платёж
 export function monthly(price, down, months, ratePct) {

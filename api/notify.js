@@ -1,6 +1,8 @@
 // Приём заявок с сайта: заказ доставки, «перезвоните мне», тест-драйв.
 // Каждая заявка сразу приходит в Telegram и сохраняется в базе (видна в админке /#/admin).
 import { readBody, send, limitedUser, hasKV, kv, hasTelegram, tgNotify, esc, verifyInitData } from './_lib.js'
+import { findCar } from './_catalog.js'
+import { SHOWROOM, distanceKm, roadKm, deliveryCost } from '../shared/pricing.js'
 
 const s = (v, n = 300) => (typeof v === 'string' ? v.trim().slice(0, n) : v == null ? '' : String(v).slice(0, n))
 const num = (v) => (Number.isFinite(+v) ? +v : 0)
@@ -57,6 +59,19 @@ export default async function handler(req, res) {
   // Заказ из Telegram Mini App: подпись Telegram проверена → покупатель сразу получает статусы в боте
   const tgUser = verifyInitData(body.tg)
   if (tgUser?.id) { o.tgChat = tgUser.id; o.tgUser = tgUser.username ? '@' + String(tgUser.username).slice(0, 40) : '' }
+
+  // Цену заказа считает сервер: название и цена — из каталога, доставка — по точке на карте
+  if (o.type === 'order') {
+    let car = null
+    try { car = await findCar(o.carId) } catch (e) { console.error(e) }
+    if (car) {
+      const km = o.lat || o.lng ? distanceKm(SHOWROOM, { lat: o.lat, lng: o.lng }) : 0
+      o.carName = s(`${car.brand || ''} ${car.model || ''}`, 120)
+      o.km = Math.round(roadKm(km) * 10) / 10
+      o.cost = deliveryCost(km)
+      o.total = num(car.price) + o.cost
+    } else if (hasKV()) return send(res, 400, { error: 'no_car' }) // такой машины нет в каталоге
+  }
 
   let saved = false, telegram = false
   if (hasKV()) {

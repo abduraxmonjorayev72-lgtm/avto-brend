@@ -118,8 +118,8 @@ const PREMIUM = [
 ]
 export const SEED_CARS = [...PREMIUM, ...BASE]
 
-// Шоурум — точка, откуда едет эвакуатор (Ташкент)
-export const SHOWROOM = { lat: 41.3111, lng: 69.2797 }
+// Шоурум — точка, откуда едет эвакуатор (Ташкент); общий с сервером
+export { SHOWROOM } from '../../shared/pricing.js'
 
 // Курс для справочного пересчёта в сумы — поменяйте на актуальный
 export const UZS_RATE = 11974 // курс ЦБ на 11.11.2026; на сайте обновляется сам (api/rate)
