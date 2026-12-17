@@ -22,4 +22,14 @@ function loadSdk() {
   })
 }
 
-;(insideTelegram() ? loadSdk() : Promise.resolve()).then(() => import('./boot.jsx'))
+// Telegram открывает сайт с адресом вида «#tgWebAppData=...». SDK уже прочитал эти данные,
+// а для сайта (HashRouter) это неизвестная страница → 404. Убираем их из адреса и открываем главную.
+function cleanTelegramHash() {
+  const h = location.hash
+  let next = null
+  if (/^#\/?tgWebApp/.test(h)) next = '#/'                       // «#tgWebAppData=...» → главная
+  else if (/[?&]tgWebApp/.test(h)) next = h.slice(0, h.search(/[?&]tgWebApp/)) // «#/catalog?tgWebApp...» → «#/catalog»
+  if (next !== null) history.replaceState(null, '', location.pathname + location.search + next)
+}
+
+;(insideTelegram() ? loadSdk() : Promise.resolve()).then(() => { cleanTelegramHash(); return import('./boot.jsx') })
