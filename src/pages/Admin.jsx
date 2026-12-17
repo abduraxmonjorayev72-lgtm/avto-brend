@@ -40,11 +40,11 @@ function OrderStatus({ o, S, onSaved, adminCall }) {
 }
 
 const RT = {
-  uz: { owner: 'Ega', helper: 'Yordamchi', you: 'Siz', helpers: 'Yordamchilar', helpersP: 'Yordamchilar mashina qo‘sha va o‘zgartira oladi, buyurtma holatini o‘zgartira oladi. O‘chirish, jurnal va yordamchilarni boshqarish — faqat sizda.', name: 'Ismi', pass: 'Paroli (kamida 8 belgi)', add: '+ Qo‘shish', del: 'O‘chirish', none: 'Hozircha yordamchi yo‘q', log: 'Kim nima qildi', logNone: 'Hozircha yozuv yo‘q', errName: 'Ismni yozing', errWeak: 'Parol kamida 8 belgi bo‘lsin', errTaken: 'Bu parol band — boshqasini o‘ylang', errMany: 'Ko‘pi bilan 10 ta yordamchi', confirmDel: 'Yordamchini o‘chirasizmi? U endi kira olmaydi.',
+  uz: { owner: 'Ega', helper: 'Yordamchi', you: 'Siz', helpers: 'Yordamchilar', helpersP: 'Yordamchilar mashina qo‘sha va o‘zgartira oladi, buyurtma holatini o‘zgartira oladi. O‘chirish, jurnal va yordamchilarni boshqarish — faqat sizda.', name: 'Login (ismi)', pass: 'Paroli (kamida 8 belgi)', add: '+ Qo‘shish', del: 'O‘chirish', none: 'Hozircha yordamchi yo‘q', log: 'Kim nima qildi', logNone: 'Hozircha yozuv yo‘q', errName: 'Ismni yozing', errWeak: 'Parol kamida 8 belgi bo‘lsin', errTaken: 'Bu parol band — boshqasini o‘ylang', errMany: 'Ko‘pi bilan 10 ta yordamchi', confirmDel: 'Yordamchini o‘chirasizmi? U endi kira olmaydi.',
     act: { add: 'mashina qo‘shdi', edit: 'mashinani o‘zgartirdi', delete: 'mashinani o‘chirdi', status: 'buyurtma holatini o‘zgartirdi', helper_add: 'yordamchi qo‘shdi', helper_del: 'yordamchini o‘chirdi', carstatus: 'mashina holatini o‘zgartirdi' } },
-  ru: { owner: 'Владелец', helper: 'Помощник', you: 'Вы', helpers: 'Помощники', helpersP: 'Помощники могут добавлять и менять машины, менять статусы заказов. Удаление, журнал и управление помощниками — только у вас.', name: 'Имя', pass: 'Пароль (минимум 8 символов)', add: '+ Добавить', del: 'Удалить', none: 'Помощников пока нет', log: 'Кто что сделал', logNone: 'Записей пока нет', errName: 'Укажите имя', errWeak: 'Пароль — минимум 8 символов', errTaken: 'Этот пароль занят — придумайте другой', errMany: 'Не больше 10 помощников', confirmDel: 'Удалить помощника? Он больше не сможет войти.',
+  ru: { owner: 'Владелец', helper: 'Помощник', you: 'Вы', helpers: 'Помощники', helpersP: 'Помощники могут добавлять и менять машины, менять статусы заказов. Удаление, журнал и управление помощниками — только у вас.', name: 'Логин (имя)', pass: 'Пароль (минимум 8 символов)', add: '+ Добавить', del: 'Удалить', none: 'Помощников пока нет', log: 'Кто что сделал', logNone: 'Записей пока нет', errName: 'Укажите имя', errWeak: 'Пароль — минимум 8 символов', errTaken: 'Этот пароль занят — придумайте другой', errMany: 'Не больше 10 помощников', confirmDel: 'Удалить помощника? Он больше не сможет войти.',
     act: { add: 'добавил машину', edit: 'изменил машину', delete: 'удалил машину', status: 'изменил статус заказа', helper_add: 'добавил помощника', helper_del: 'удалил помощника', carstatus: 'изменил статус машины' } },
-  en: { owner: 'Owner', helper: 'Helper', you: 'You', helpers: 'Helpers', helpersP: 'Helpers can add and edit cars and change order statuses. Deleting, the log and managing helpers are yours only.', name: 'Name', pass: 'Password (at least 8 characters)', add: '+ Add', del: 'Remove', none: 'No helpers yet', log: 'Who did what', logNone: 'No entries yet', errName: 'Enter a name', errWeak: 'Password must be at least 8 characters', errTaken: 'This password is taken — choose another', errMany: 'Up to 10 helpers', confirmDel: 'Remove this helper? They will no longer be able to sign in.',
+  en: { owner: 'Owner', helper: 'Helper', you: 'You', helpers: 'Helpers', helpersP: 'Helpers can add and edit cars and change order statuses. Deleting, the log and managing helpers are yours only.', name: 'Login (name)', pass: 'Password (at least 8 characters)', add: '+ Add', del: 'Remove', none: 'No helpers yet', log: 'Who did what', logNone: 'No entries yet', errName: 'Enter a name', errWeak: 'Password must be at least 8 characters', errTaken: 'This password is taken — choose another', errMany: 'Up to 10 helpers', confirmDel: 'Remove this helper? They will no longer be able to sign in.',
     act: { add: 'added a car', edit: 'edited a car', delete: 'deleted a car', status: 'changed an order status', helper_add: 'added a helper', helper_del: 'removed a helper', carstatus: 'changed a car status' } },
 }
 
@@ -120,29 +120,31 @@ function SaleList({ lang }) {
 }
 
 export const ADMIN_T = {
-  uz: { title: 'Admin panel', pass: 'Admin paroli', enter: 'Kirish', wrong: 'Parol noto‘g‘ri', fail: 'Server bilan bog‘lanib bo‘lmadi', local: 'Server (baza) hali ulanmagan — sayt oddiy rejimda ishlayapti: mashinalarni hamma qo‘sha oladi va ular faqat shu brauzerda saqlanadi. Ulash bo‘yicha yo‘riqnoma README.md faylida.', orders: 'So‘nggi buyurtma va arizalar', none: 'Hozircha arizalar yo‘q', out: 'Chiqish', add: '+ Avto qo‘shish', refresh: 'Yangilash', order: 'Buyurtma', call: 'Qo‘ng‘iroq', drive: 'Test-drayv', needLogin: 'Bu sahifa faqat admin uchun' },
-  ru: { title: 'Админ-панель', pass: 'Пароль администратора', enter: 'Войти', wrong: 'Неверный пароль', fail: 'Не удалось связаться с сервером', local: 'Сервер (база) ещё не подключён — сайт работает в простом режиме: добавлять машины может любой, и они хранятся только в этом браузере. Инструкция по подключению — в README.md.', orders: 'Последние заказы и заявки', none: 'Заявок пока нет', out: 'Выйти', add: '+ Добавить авто', refresh: 'Обновить', order: 'Заказ', call: 'Звонок', drive: 'Тест-драйв', needLogin: 'Эта страница только для администратора' },
-  en: { title: 'Admin panel', pass: 'Admin password', enter: 'Sign in', wrong: 'Wrong password', fail: 'Could not reach the server', local: 'The server (database) is not connected yet — the site runs in simple mode: anyone can add cars and they are stored only in this browser. Setup guide is in README.md.', orders: 'Latest orders and requests', none: 'No requests yet', out: 'Sign out', add: '+ Add car', refresh: 'Refresh', order: 'Order', call: 'Call back', drive: 'Test drive', needLogin: 'This page is for the administrator only' },
+  uz: { title: 'Admin panel', login: 'Login', pass: 'Parol', enter: 'Kirish', wrong: 'Login yoki parol noto‘g‘ri', many: 'Juda ko‘p urinish — 1 soatdan keyin qayta urinib ko‘ring', fail: 'Server bilan bog‘lanib bo‘lmadi', local: 'Baza (Upstash) hali ulanmagan: buyurtmalar, yordamchilar va jurnal ishlamaydi, qo‘shilgan mashinalar faqat shu brauzerda saqlanadi. Ulash: Vercel → Storage → Upstash (SOZLASH.md, 3-bo‘lim).', orders: 'So‘nggi buyurtma va arizalar', none: 'Hozircha arizalar yo‘q', out: 'Chiqish', add: '+ Avto qo‘shish', refresh: 'Yangilash', order: 'Buyurtma', call: 'Qo‘ng‘iroq', drive: 'Test-drayv', needLogin: 'Bu sahifa faqat admin uchun' },
+  ru: { title: 'Админ-панель', login: 'Логин', pass: 'Пароль', enter: 'Войти', wrong: 'Неверный логин или пароль', many: 'Слишком много попыток — попробуйте через час', fail: 'Не удалось связаться с сервером', local: 'База (Upstash) ещё не подключена: заказы, помощники и журнал не работают, добавленные машины хранятся только в этом браузере. Подключение: Vercel → Storage → Upstash (SOZLASH.md, раздел 3).', orders: 'Последние заказы и заявки', none: 'Заявок пока нет', out: 'Выйти', add: '+ Добавить авто', refresh: 'Обновить', order: 'Заказ', call: 'Звонок', drive: 'Тест-драйв', needLogin: 'Эта страница только для администратора' },
+  en: { title: 'Admin panel', login: 'Login', pass: 'Password', enter: 'Sign in', wrong: 'Wrong login or password', many: 'Too many attempts — try again in an hour', fail: 'Could not reach the server', local: 'The database (Upstash) is not connected yet: orders, helpers and the log do not work, added cars are stored only in this browser. Connect it: Vercel → Storage → Upstash (SOZLASH.md, section 3).', orders: 'Latest orders and requests', none: 'No requests yet', out: 'Sign out', add: '+ Add car', refresh: 'Refresh', order: 'Order', call: 'Call back', drive: 'Test drive', needLogin: 'This page is for the administrator only' },
 }
 
 export function AdminLogin({ note }) {
   const { lang } = useI18n()
   const A = ADMIN_T[lang] || ADMIN_T.ru
   const { login } = useStore()
+  const [user, setUser] = useState('')
   const [pass, setPass] = useState('')
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
   const submit = async (e) => {
     e.preventDefault()
     setBusy(true); setErr('')
-    try { await login(pass) } catch (e2) { setErr(e2.status === 401 ? A.wrong : A.fail) } finally { setBusy(false) }
+    try { await login(user, pass) } catch (e2) { setErr(e2.status === 401 ? A.wrong : e2.status === 429 ? A.many : A.fail) } finally { setBusy(false) }
   }
   return (
     <form className="panel admin-login" onSubmit={submit}>
       {note && <p className="muted">{note}</p>}
-      <label className="fld">{A.pass}<input className="input" type="password" autoComplete="current-password" value={pass} onChange={(e) => setPass(e.target.value)} autoFocus /></label>
+      <label className="fld">{A.login}<input className="input" type="text" autoComplete="username" autoCapitalize="off" spellCheck="false" value={user} onChange={(e) => setUser(e.target.value)} autoFocus /></label>
+      <label className="fld">{A.pass}<input className="input" type="password" autoComplete="current-password" value={pass} onChange={(e) => setPass(e.target.value)} /></label>
       {err && <p className="err">{err}</p>}
-      <button className="btn btn-primary btn-block" disabled={busy || !pass}>{A.enter}</button>
+      <button className="btn btn-primary btn-block" disabled={busy || !user.trim() || !pass}>{A.enter}</button>
     </form>
   )
 }
@@ -166,9 +168,18 @@ export default function Admin() {
   return (
     <section className="sec page-top admin">
       <h1 className="h1">{A.title}</h1>
-      {!server ? <p className="panel muted">{A.local}</p>
-        : !adminPass ? <AdminLogin />
-        : (
+      {!adminPass ? <AdminLogin />
+        : !server ? (
+          <>
+            <p className="admin-who">{R.you}: <b>{adminInfo?.name || '—'}</b> · {adminInfo?.role === 'owner' ? '👑 ' + R.owner : R.helper}</p>
+            <p className="panel muted">{A.local}</p>
+            <div className="admin-bar">
+              <Link to="/add" className="btn btn-primary">{A.add}</Link>
+              <button className="btn btn-ghost" onClick={logout}>{A.out}</button>
+            </div>
+            <SaleList lang={lang} />
+          </>
+        ) : (
           <>
             <p className="admin-who">{R.you}: <b>{adminInfo?.name || '—'}</b> · {adminInfo?.role === 'owner' ? '👑 ' + R.owner : R.helper}</p>
             <div className="admin-bar">

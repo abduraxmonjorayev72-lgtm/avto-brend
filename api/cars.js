@@ -25,9 +25,8 @@ function cleanCar(c = {}) {
 }
 
 export default async function handler(req, res) {
-  if (!hasKV()) return send(res, 503, { error: 'not_configured' })
-
   if (req.method === 'GET') {
+    if (!hasKV()) return send(res, 503, { error: 'not_configured' })
     try {
       const [flat, deleted, st] = await Promise.all([kv('HGETALL', 'cars'), kv('SMEMBERS', 'cars:deleted'), kv('HGETALL', 'car:status')])
       const status = {}
@@ -58,7 +57,9 @@ export default async function handler(req, res) {
   }
 
   try {
-    if (body.action === 'check') return send(res, 200, { ok: true, name: who, role: me.role })
+    // вход работает и без базы (пароль владельца — в настройках Vercel); остальное хранится в базе
+    if (body.action === 'check') return send(res, 200, { ok: true, name: who, role: me.role, db: hasKV() })
+    if (!hasKV()) return send(res, 503, { error: 'not_configured' })
     // только владелец: удаление, журнал, помощники
     const ownerOnly = ['delete', 'log', 'helpers', 'helper_add', 'helper_del']
     if (ownerOnly.includes(body.action) && me.role !== 'owner') return send(res, 403, { error: 'owner_only' })

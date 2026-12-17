@@ -83,10 +83,12 @@ export function StoreProvider({ children }) {
   useEffect(() => {
     api('rate').then((j) => { if (j?.rate > 1000 && j.rate < 100000) { RATE = j.rate; setRateState(j.rate) } }).catch(() => {})
   }, [])
-  const canEdit = !server || Boolean(adminPass)
+  // Менять каталог можно только после входа в админ-панель (логин + пароль)
+  const canEdit = Boolean(adminPass)
   // Владелец может всё; помощник — добавлять/менять машины и статусы заказов, но не удалять
-  const isOwner = !server || adminInfo?.role === 'owner'
-  const login = async (password) => {
+  const isOwner = Boolean(adminPass) && adminInfo?.role === 'owner'
+  const login = async (loginName, pass) => {
+    const password = `${String(loginName || '').trim()}\n${pass}` // сервер проверяет и логин, и пароль
     const j = await api('cars', { method: 'POST', body: { action: 'check', password } })
     const info = { name: j.name, role: j.role }
     try { sessionStorage.setItem('autodrive.admin', password); sessionStorage.setItem('autodrive.adminInfo', JSON.stringify(info)) } catch {}

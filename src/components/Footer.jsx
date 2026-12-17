@@ -3,6 +3,8 @@ import { LANGS, useI18n } from '../i18n'
 import { SITE, telHref } from '../../shared/siteConfig.js'
 
 const PRIV = { uz: 'Maxfiylik siyosati', ru: 'Политика конфиденциальности', en: 'Privacy policy' }
+// Вход в админ-панель для владельца и помощников (логин + пароль)
+const STAFF = { uz: 'Yordamchilar', ru: 'Помощники', en: 'Staff' }
 
 export default function Footer() {
   const { t, setLang, lang } = useI18n()
@@ -38,7 +40,7 @@ export default function Footer() {
           ))}
         </div>
       </div>
-      <p className="muted small">© {new Date().getFullYear()} {SITE.name}</p>
+      <p className="muted small">© {new Date().getFullYear()} {SITE.name} · <Link to="/admin" className="ftr-staff">{STAFF[lang] || STAFF.uz}</Link></p>
     </footer>
   )
 }

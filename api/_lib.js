@@ -90,14 +90,23 @@ export const hashPassword = (password, salt = randomBytes(16).toString('hex')) =
 const checkHash = (password, stored) => { const [salt, h] = String(stored).split(':'); return Boolean(salt && h) && same(scryptSync(password, salt, 32).toString('hex'), h) }
 
 // Возвращает { name, role: 'owner' | 'helper' } или null
-export async function auth(password) {
-  if (typeof password !== 'string' || !password) return null
+// Вход с сайта: "логин\nпароль". Владелец — OWNER_LOGIN + OWNER_PASSWORD, помощник — своё имя + свой пароль.
+// Только пароль (без логина) тоже принимается — для ссылки настройки бота (?setup=).
+export async function auth(credential) {
+  if (typeof credential !== 'string' || !credential) return null
+  const nl = credential.indexOf('\n')
+  const login = nl >= 0 ? credential.slice(0, nl).trim() : null
+  const password = nl >= 0 ? credential.slice(nl + 1) : credential
+  if (!password) return null
   const ownerPass = process.env.OWNER_PASSWORD || process.env.ADMIN_PASSWORD
-  if (ownerPass && same(password, ownerPass)) return { name: process.env.OWNER_NAME || 'Ega', role: 'owner' }
+  const ownerLogin = process.env.OWNER_LOGIN || ''
+  const loginOk = login === null || !ownerLogin || same(login.toLowerCase(), ownerLogin.toLowerCase())
+  if (ownerPass && loginOk && same(password, ownerPass)) return { name: process.env.OWNER_NAME || ownerLogin || 'Ega', role: 'owner' }
   if (!hasKV()) return null
   try {
     const flat = (await kv('HGETALL', 'admins')) || []
     for (let i = 0; i < flat.length; i += 2) {
+      if (login !== null && String(flat[i]).toLowerCase() !== login.toLowerCase()) continue
       let rec; try { rec = JSON.parse(flat[i + 1]) } catch { continue }
       if (rec?.hash && checkHash(password, rec.hash)) return { name: flat[i], role: 'helper' }
     }
