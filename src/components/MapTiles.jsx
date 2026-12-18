@@ -22,6 +22,7 @@ export default function MapTiles({ short = false }) {
       <TileLayer
         url={TILE}
         attribution={ATTR}
+        maxZoom={19}
         eventHandlers={{
           tileload: () => { stats.current.ok++; if (failed) setFailed(false) },
           tileerror: () => { if (++stats.current.bad >= 4 && stats.current.ok === 0) setFailed(true) },

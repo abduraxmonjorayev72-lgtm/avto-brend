@@ -14,7 +14,8 @@ export const carDoneIcon = mk('<div class="mk-pin done"><span>🚗</span></div>'
 const MT = import.meta.env?.VITE_MAPTILER_KEY
 export const TILE = MT
   ? `https://api.maptiler.com/maps/streets-v2/256/{z}/{x}/{y}{r}.png?key=${MT}`
-  : 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png'
+  // CARTO теперь требует ключ (вместо карты — «API KEY REQUIRED»), поэтому без ключа — OpenStreetMap
+  : 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
 export const ATTR = MT
   ? '&copy; MapTiler &copy; OpenStreetMap'
-  : '&copy; OpenStreetMap &copy; CARTO'
+  : '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
