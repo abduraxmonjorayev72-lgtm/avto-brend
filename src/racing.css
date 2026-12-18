@@ -328,6 +328,9 @@ select.input option { background: var(--paper); color: var(--ink); }
 
 /* шапка: языки не обрезаются */
 .lang-sw { flex: 0 0 auto; }
+/* языки: отступ внутри рамки и круглые кнопки — края рамки не срезают буквы (EN) */
+.lang-sw { padding: 3px; gap: 2px; }
+.lang-sw button { border-radius: 999px; }
 .logo { min-width: 0; flex: 0 1 auto; }
 
 @media (max-width: 640px) {
@@ -346,6 +349,8 @@ select.input option { background: var(--paper); color: var(--ink); }
   .filters .seg button { flex: 0 0 auto; padding: 10px 14px; font-size: 14px; }
   .filters .select { flex: 1 1 calc(50% - 5px); min-width: 0; padding: 12px 36px 12px 16px; font-size: 15px; background-position: right 14px center; }
   .filters .range-f { flex: 1 1 100%; min-width: 0; }
+  /* узкий телефон: списки по одному в ряд — текст («Har qanday yoqilg'i») не обрезается */
+  @media (max-width: 440px) { .filters .select { flex-basis: 100%; } }
   .filters > .btn { flex: 1 1 100%; }
 
   /* каталог: по 2 машины в ряд, компактные карточки одинаковой высоты */
@@ -380,6 +385,11 @@ select.input option { background: var(--paper); color: var(--ink); }
   .detail-price strong { font-size: 38px; }
   .sum-total strong { font-size: 36px; }
   .nf-code { font-size: clamp(80px, 30vw, 130px); }
+  /* 404: по центру, кнопки во всю ширину, снизу запас под плавающие кнопки (AI и чат) */
+  .nf { min-height: 0; text-align: center; padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+  .nf .lead { margin: 12px auto 22px; max-width: 32ch; }
+  .nf .hero-cta { flex-direction: column; gap: 12px; margin: 0; }
+  .nf .hero-cta .btn { width: 100%; justify-content: center; }
   .panel-h { font-size: 21px; }
   .strip-i { flex-basis: 190px; }
   .cmp td:first-child { width: 120px; }
