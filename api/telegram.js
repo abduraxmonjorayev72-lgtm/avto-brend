@@ -13,9 +13,9 @@ const secret = () => createHash('sha256').update(String(process.env.TELEGRAM_BOT
 const siteUrl = (req) => (process.env.SITE_URL || `https://${req.headers['x-forwarded-host'] || req.headers.host}`).replace(/\/+$/, '') + '/'
 
 const TEXT = {
-  uz: { hi: (n) => `Assalomu alaykum, ${n}! 👋\n\n<b>AVTOBREND</b> — mashinani tanlang, xaritada nuqtani belgilang, biz uni evakuatorda uyingiz oldiga olib boramiz 🚚\n\n👇 Saytni ochish uchun tugmani bosing`, btn: '🚗 Saytni ochish' },
-  ru: { hi: (n) => `Здравствуйте, ${n}! 👋\n\n<b>AVTOBREND</b> — выберите машину, отметьте точку на карте, и мы привезём её на эвакуаторе прямо к дому 🚚\n\n👇 Нажмите кнопку, чтобы открыть сайт`, btn: '🚗 Открыть сайт' },
-  en: { hi: (n) => `Hello, ${n}! 👋\n\n<b>AVTOBREND</b> — pick a car, mark a point on the map and we deliver it to your door on a tow truck 🚚\n\n👇 Tap the button to open the store`, btn: '🚗 Open the store' },
+  uz: { hi: (n) => `Assalomu alaykum${n ? ", " + n : ""}! 👋\n\n<b>AVTOBREND</b> — mashinani tanlang, xaritada nuqtani belgilang, biz uni evakuatorda uyingiz oldiga olib boramiz 🚚\n\n👇 Saytni ochish uchun tugmani bosing`, btn: '🚗 Saytni ochish' },
+  ru: { hi: (n) => `Здравствуйте${n ? ", " + n : ""}! 👋\n\n<b>AVTOBREND</b> — выберите машину, отметьте точку на карте, и мы привезём её на эвакуаторе прямо к дому 🚚\n\n👇 Нажмите кнопку, чтобы открыть сайт`, btn: '🚗 Открыть сайт' },
+  en: { hi: (n) => `Hello${n ? ", " + n : ""}! 👋\n\n<b>AVTOBREND</b> — pick a car, mark a point on the map and we deliver it to your door on a tow truck 🚚\n\n👇 Tap the button to open the store`, btn: '🚗 Open the store' },
 }
 
 export default async function handler(req, res) {
@@ -48,7 +48,9 @@ export default async function handler(req, res) {
   const text = String(msg.text || '').trim()
   const code = String(msg.from?.language_code || '').slice(0, 2)
   const L = TEXT[code === 'uz' ? 'uz' : code === 'en' ? 'en' : code === 'ru' ? 'ru' : 'uz']
-  const name = String(msg.from?.first_name || '').replace(/[<>&]/g, '').slice(0, 40) || '👋'
+  // имя без букв (например «.») не пишем — просто «Здравствуйте!»
+  const rawName = String(msg.from?.first_name || '').replace(/[<>&]/g, '').trim().slice(0, 40)
+  const name = /\p{L}/u.test(rawName) ? rawName : ''
 
   try {
     const deep = /^\/start\s+(o_\S+)/.exec(text)
