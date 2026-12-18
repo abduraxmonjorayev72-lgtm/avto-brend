@@ -17,7 +17,8 @@ export default function Footer() {
       <div className="ftr-row">
         <div>
           <p>{t.footer.rights}</p>
-          <p className="muted">{SITE.address[lang] || SITE.address.uz} · <a href={telHref()}>{SITE.phone}</a></p>
+          <p className="muted">{SITE.address[lang] || SITE.address.uz}</p>
+          <p className="ftr-phones">{(SITE.phones || [SITE.phone]).map((p) => <a key={p} href={telHref(p)}>📞 {p}</a>)}</p>
           <p className="muted small">{SITE.hours[lang] || SITE.hours.uz}{SITE.email ? <> · <a href={`mailto:${SITE.email}`}>{SITE.email}</a></> : null}</p>
           {(SITE.telegram || SITE.instagram || SITE.bot) && (
             <p className="ftr-social">

@@ -105,7 +105,7 @@ const DICT = {
       ['Мадина, Самарканд', 'Заказала из другого города, привезли за день. Удобно, что сайт на узбекском.'],
       ['Ольга, Юнусабад', 'Калькулятор рассрочки сразу показал платёж — пришла в банк уже с цифрами.'],
     ],
-    footer: { rights: 'Каталог автомобилей с доставкой к дому', address: 'Ташкент, Шоурум на Мустакиллик', lang: 'Язык' },
+    footer: { rights: 'Каталог автомобилей с доставкой к дому', address: 'Ташкент, Малая кольцевая дорога, 165', lang: 'Язык' },
     toast: { favAdd: 'Добавлено в избранное', favDel: 'Удалено из избранного', cmpFull: 'Можно сравнить до 3 машин', ordered: 'Доставка оформлена!' },
   },
 
@@ -211,7 +211,7 @@ const DICT = {
       ['Madina, Samarqand', "Boshqa shahardan buyurtma qildim, bir kunda olib kelishdi. Sayt o‘zbek tilida — juda qulay."],
       ['Olga, Yunusobod', "Kalkulyator darhol to‘lovni ko‘rsatdi — bankka raqamlar bilan bordim."],
     ],
-    footer: { rights: 'Uyga yetkazib beriladigan avtomobillar katalogi', address: 'Toshkent, Mustaqillik shourumi', lang: 'Til' },
+    footer: { rights: 'Uyga yetkazib beriladigan avtomobillar katalogi', address: 'Toshkent, Kichik Halqa yo‘li, 165', lang: 'Til' },
     toast: { favAdd: "Sevimlilarga qo‘shildi", favDel: "Sevimlilardan o‘chirildi", cmpFull: '3 tagacha mashinani taqqoslash mumkin', ordered: 'Yetkazish rasmiylashtirildi!' },
   },
 

@@ -409,3 +409,7 @@ select.input option { background: var(--paper); color: var(--ink); }
   .grid { grid-template-columns: 1fr; }
   .card-desc { display: block; font-size: 14px; }
 }
+
+/* подвал: несколько телефонов — в строку с переносом, удобно нажимать пальцем */
+.ftr-phones { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 6px 0; font-weight: 700; }
+.ftr-phones a { padding: 4px 0; }
