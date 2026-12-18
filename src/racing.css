@@ -395,6 +395,10 @@ select.input option { background: var(--paper); color: var(--ink); }
   .cmp td:first-child { width: 120px; }
   .toast { left: 12px; right: 12px; transform: none; text-align: center; border-radius: 16px; }
 }
+/* большие телефоны и телефон боком: машины тоже по две в ряд, а не по одной */
+@media (min-width: 641px) and (max-width: 760px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+}
 /* очень узкие телефоны (iPhone SE 1-го поколения и т.п.) */
 @media (max-width: 359px) {
   .theme-b { display: none; }

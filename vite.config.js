@@ -49,5 +49,11 @@ export default defineConfig(({ mode }) => {
     plugins: [react(), serverApi(), siteUrl()],
     // base: './' — чтобы собранный сайт открывался из любой папки / хостинга
     base: './',
+    // Старые телефоны (iPhone с iOS 13+, Android с Chrome 80+): по умолчанию Vite собирает только
+    // под новые браузеры (Safari 16.4+), и на старых телефонах сайт открывается пустым экраном
+    build: {
+      target: ['es2019', 'chrome80', 'safari13', 'firefox78', 'edge88'],
+      cssTarget: ['chrome80', 'safari13', 'firefox78', 'edge88'],
+    },
   }
 })
