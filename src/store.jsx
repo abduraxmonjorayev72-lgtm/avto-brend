@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState, useCallback } from 'react'
 import { SEED_CARS, UZS_RATE } from './data/cars'
 import { api } from './api'
+import { track } from './track'
 import { withFolderPhotos } from './folderPhotos'
 
 // Глобальное состояние: машины, избранное, сравнение, заказы доставки, уведомления.
@@ -116,7 +117,10 @@ export function StoreProvider({ children }) {
     setFavs((l) => l.filter((x) => x !== id))
     setCmp((l) => l.filter((x) => x !== id))
   }
-  const toggleFav = (id) => setFavs((l) => (l.includes(id) ? l.filter((x) => x !== id) : [...l, id]))
+  const toggleFav = (id) => {
+    if (!favs.includes(id)) track('fav', id) // владельцу в Telegram: «добавили в избранное»
+    setFavs((l) => (l.includes(id) ? l.filter((x) => x !== id) : [...l, id]))
+  }
   const toggleCmp = (id) => {
     if (cmp.includes(id)) { setCmp(cmp.filter((x) => x !== id)); return true }
     if (cmp.length >= 3) return false

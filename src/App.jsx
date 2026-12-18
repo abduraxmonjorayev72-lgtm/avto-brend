@@ -16,6 +16,7 @@ import NotFound from './pages/NotFound'
 import { initAnalytics, trackPage } from './analytics'
 import { inTelegram, setBackButton } from './telegram'
 import TabBar from './components/TabBar'
+import { track, trackVisit } from './track'
 
 // Тяжёлые страницы загружаются отдельно, только когда их открывают
 const Delivery = lazy(() => import('./pages/Delivery'))
@@ -29,6 +30,9 @@ export default function App() {
   const { toast, canEdit, cars } = useStore()
   const { pathname } = useLocation()
   useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  // Статистика для владельца в Telegram: вход на сайт и просмотр машин
+  useEffect(() => { trackVisit() }, [])
+  useEffect(() => { const m = /^\/car\/([^/]+)/.exec(pathname); if (m) track('car', decodeURIComponent(m[1])) }, [pathname])
   // В Telegram: кнопка «Назад» в шапке Telegram на всех страницах, кроме главной
   const navigate = useNavigate()
   useEffect(() => {

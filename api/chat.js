@@ -6,6 +6,7 @@ import { buildSystemPrompt, compactCatalog, cleanMessages, LIMITS } from '../sha
 import { limited, limitedUser, hasKV } from './_lib.js'
 import { listCars } from './_catalog.js'
 import { getUsdRate } from './rate.js'
+import { bump } from './_stats.js'
 
 const API_URL = process.env.AI_API_URL || 'https://api.anthropic.com/v1/messages'
 const MODEL = process.env.AI_MODEL || 'claude-haiku-5-5' // быстрая и недорогая модель
@@ -62,7 +63,8 @@ export default async function handler(req, res) {
     res.end(JSON.stringify({ error }))
   }
 
-  if (!process.env.ANTHROPIC_API_KEY) return fail(503, 'no_key')
+  // без ключа отвечает встроенный помощник на сайте — вопрос всё равно считаем
+  if (!process.env.ANTHROPIC_API_KEY) { await bump({ ai: 1 }); return fail(503, 'no_key') }
 
   if (await limitedUser(req, 'ai:m', PER_MIN, 60) || await limitedUser(req, 'ai:d', PER_DAY_IP, 86400)) return fail(429, 'rate_limited')
   if (await limited('ai:all', PER_DAY_ALL, 86400)) return fail(429, 'daily_limit')
@@ -73,6 +75,7 @@ export default async function handler(req, res) {
   const lang = ['uz', 'ru', 'en'].includes(body.lang) ? body.lang : 'ru'
   const messages = cleanMessages(body.messages)
   if (!messages.length) return fail(400, 'empty')
+  await bump({ ai: 1 }) // статистика для владельца: сколько вопросов задали AI
   // Каталог для AI берём на сервере (цены из браузера могли подменить); без базы — то, что прислал сайт
   let catalog = body.catalog
   if (hasKV()) { try { catalog = (await listCars()).filter((c) => c.sale !== 'sold') } catch (e) { console.error(e) } }

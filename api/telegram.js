@@ -6,6 +6,8 @@
 import { createHash } from 'crypto'
 import { readBody, send, query, auth, tgApi } from './_lib.js'
 import { linkChat } from './_orderTg.js'
+import { listCars } from './_catalog.js'
+import { dayKey, reportText } from './_stats.js'
 
 const secret = () => createHash('sha256').update(String(process.env.TELEGRAM_BOT_TOKEN)).digest('hex').slice(0, 40)
 const siteUrl = (req) => (process.env.SITE_URL || `https://${req.headers['x-forwarded-host'] || req.headers.host}`).replace(/\/+$/, '') + '/'
@@ -29,7 +31,7 @@ export default async function handler(req, res) {
       await tgApi('setChatMenuButton', { menu_button: { type: 'web_app', text: '🚗 AVTOBREND', web_app: { url } } })
       await tgApi('setMyDescription', { description: 'AVTOBREND — mashinani tanlang, xaritada nuqtani belgilang, biz uni evakuatorda uyingiz oldiga olib boramiz. «Start» ni bosing 👇' }).catch(() => {})
       await tgApi('setMyShortDescription', { short_description: 'Avtomobillar uyingizgacha yetkazib beriladi 🚚' }).catch(() => {})
-      await tgApi('setMyCommands', { commands: [{ command: 'start', description: 'AVTOBREND' }, { command: 'id', description: 'Chat ID' }] })
+      await tgApi('setMyCommands', { commands: [{ command: 'start', description: 'AVTOBREND' }, { command: 'stats', description: 'Bugungi statistika' }, { command: 'id', description: 'Chat ID' }] })
       const me = await tgApi('getMe', {})
       return send(res, 200, { ok: true, bot: '@' + me.username, site: url, next: 'Botga /start yozing. Buyurtmalar kelishi uchun /id yuborib, chiqqan raqamni TELEGRAM_CHAT_ID ga yozing.' })
     } catch (e) { return send(res, 502, { error: e.message }) }
@@ -54,6 +56,15 @@ export default async function handler(req, res) {
       // покупатель подключает уведомления о своём заказе
       const r = await linkChat(deep[1], msg.chat.id)
       await tgApi('sendMessage', { chat_id: msg.chat.id, text: r.text, parse_mode: 'HTML', reply_markup: { inline_keyboard: [[{ text: L.btn, web_app: { url: siteUrl(req) } }]] } })
+    } else if (text.startsWith('/stats')) {
+      // статистика за сегодня — только владельцу и помощникам (их чаты в TELEGRAM_CHAT_ID)
+      const owners = String(process.env.TELEGRAM_CHAT_ID || '').split(',').map((s) => s.trim())
+      let reply = 'Bu buyruq faqat do‘kon egasi uchun.'
+      if (owners.includes(String(msg.chat.id))) {
+        const cars = await listCars().catch(() => [])
+        reply = await reportText(dayKey(), (id) => { const c = cars.find((x) => x.id === id); return c ? `${c.brand} ${c.model}` : id })
+      }
+      await tgApi('sendMessage', { chat_id: msg.chat.id, text: reply, parse_mode: 'HTML' })
     } else if (text.startsWith('/id')) {
       await tgApi('sendMessage', { chat_id: msg.chat.id, text: `Chat ID: <code>${msg.chat.id}</code>`, parse_mode: 'HTML' })
     } else {

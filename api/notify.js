@@ -93,5 +93,6 @@ export default async function handler(req, res) {
     try { await tgNotify(message(o)); telegram = true } catch (e) { console.error(e) }
   }
   if (!saved && !telegram) return send(res, 502, { error: 'delivery_failed' })
+  await bump(o.type === 'order' ? { orders: 1 } : { leads: 1 }) // статистика для владельца
   send(res, 200, { ok: true, saved, telegram })
 }
