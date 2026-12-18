@@ -6,6 +6,7 @@ import { buildSystemPrompt, compactCatalog, cleanMessages } from '../../shared/a
 import { clientId } from '../api'
 import { SITE } from '../../shared/siteConfig.js'
 import { getRate } from '../store'
+import { offlineAnswer } from '../aiOffline'
 import './AiChat.css'
 
 // AI-консультант AVTOBREND: отвечает только на вопросы об автомобилях.
@@ -166,7 +167,14 @@ export default function AiChat() {
     try {
       const sample = await getSample()
       const args = { messages, lang, catalog: cars, signal: ac.signal, onText }
-      const text = sample ? await askEmbedded(sample, args) : await askServer(args)
+      let text
+      try {
+        text = sample ? await askEmbedded(sample, args) : await askServer(args)
+      } catch (e) {
+        // AI на сервере не настроен или недоступен — отвечает встроенный помощник по каталогу
+        if (e.name === 'AbortError' || !['no_key', 'bad_key', 'offline', 'upstream', 'timeout', 'any'].includes(e.code)) throw e
+        text = offlineAnswer(messages[messages.length - 1]?.content, cars, lang)
+      }
       if (!text.trim()) throw Object.assign(new Error('any'), { code: 'any' })
       onText(text)
     } catch (e) {
