@@ -2,7 +2,7 @@
 // чтобы сервер сам пересчитывал цену заказа и не верил цифрам из браузера.
 
 // Шоурум — точка, откуда едет эвакуатор (Ташкент)
-export const SHOWROOM = { lat: 41.3111, lng: 69.2797 }
+export const SHOWROOM = { lat: 41.347963, lng: 69.247672 } // Kichik Halqa yo‘li, 165 (Google Maps nuqtasi egasidan)
 
 // Расстояние между двумя точками по прямой (формула гаверсинуса), км
 export function distanceKm(a, b) {
