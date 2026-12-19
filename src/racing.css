@@ -395,7 +395,16 @@ select.input option { background: var(--paper); color: var(--ink); }
   .nf .hero-cta .btn { width: 100%; justify-content: center; }
   .panel-h { font-size: 21px; }
   .strip-i { flex-basis: 190px; }
-  .cmp td:first-child { width: 120px; }
+  /* Taqqoslash: telefonda ixcham jadval, belgilar ustuni chapda qotib turadi */
+  .cmp { min-width: max(100%, calc(80px + var(--n, 2) * 92px)); table-layout: fixed; }
+  .cmp th, .cmp td { padding: 10px 8px; font-size: 14px; overflow-wrap: anywhere; }
+  .cmp th:first-child, .cmp td:first-child { width: 80px; position: sticky; left: 0; z-index: 1; background: var(--paper); font-size: 12px; box-shadow: 1px 0 0 var(--soft); }
+  .cmp th img { border-radius: 10px; }
+  .cmp th { overflow-wrap: normal; }
+  .cmp-name { font-size: 15px; line-height: 1.15; gap: 2px; align-items: flex-start; word-break: normal; }
+  .cmp-name button { flex: 0 0 auto; padding: 2px 4px; }
+  .cmp td small { font-size: 10px; letter-spacing: .04em; }
+  .cmp .btn-block { padding: 10px 6px; font-size: 13px; white-space: normal; }
   .toast { left: 12px; right: 12px; transform: none; text-align: center; border-radius: 16px; }
 }
 /* большие телефоны и телефон боком: машины тоже по две в ряд, а не по одной */

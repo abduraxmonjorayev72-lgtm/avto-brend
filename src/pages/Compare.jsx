@@ -28,7 +28,7 @@ export default function Compare() {
       </div>
       {list.length === 0 ? <p className="empty">{t.cmp.empty} · <Link to="/catalog">{t.nav.catalog} →</Link></p> : (
         <div className="cmp-wrap">
-          <table className="cmp">
+          <table className="cmp" style={{ '--n': list.length }}>
             <thead>
               <tr><th></th>{list.map((c) => (
                 <th key={c.id}>
