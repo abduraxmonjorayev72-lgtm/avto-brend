@@ -400,9 +400,10 @@ select.input option { background: var(--paper); color: var(--ink); }
   .cmp th, .cmp td { padding: 10px 8px; font-size: 14px; overflow-wrap: anywhere; }
   .cmp th:first-child, .cmp td:first-child { width: 80px; position: sticky; left: 0; z-index: 1; background: var(--paper); font-size: 12px; box-shadow: 1px 0 0 var(--soft); }
   .cmp th img { border-radius: 10px; }
-  .cmp th { overflow-wrap: normal; }
-  .cmp-name { font-size: 15px; line-height: 1.15; gap: 2px; align-items: flex-start; word-break: normal; }
-  .cmp-name button { flex: 0 0 auto; padding: 2px 4px; }
+  /* nom ostida to'liq, uzun so'z (Competition) ustundan chiqmaydi; ✕ rasm burchagida */
+  .cmp th:not(:first-child) { position: relative; vertical-align: top; }
+  .cmp-name { display: block; font-size: 15px; line-height: 1.15; overflow-wrap: break-word; hyphens: auto; }
+  .cmp-name button { position: absolute; top: 4px; right: 4px; width: 28px; height: 28px; padding: 0; display: grid; place-items: center; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); color: var(--ink); font-size: 13px; line-height: 1; }
   .cmp td small { font-size: 10px; letter-spacing: .04em; }
   .cmp .btn-block { padding: 10px 6px; font-size: 13px; white-space: normal; }
   .toast { left: 12px; right: 12px; transform: none; text-align: center; border-radius: 16px; }

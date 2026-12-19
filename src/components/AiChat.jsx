@@ -172,8 +172,8 @@ export default function AiChat() {
         text = sample ? await askEmbedded(sample, args) : await askServer(args)
       } catch (e) {
         // AI на сервере не настроен или недоступен — отвечает встроенный помощник по каталогу
-        if (e.name === 'AbortError' || !['no_key', 'bad_key', 'offline', 'upstream', 'timeout', 'any'].includes(e.code)) throw e
-        text = offlineAnswer(messages[messages.length - 1]?.content, cars, lang)
+        if (e.name === 'AbortError' || ['rate_limited', 'daily_limit', 'empty', 'bad_request'].includes(e.code)) throw e
+        text = offlineAnswer(history[history.length - 1]?.content, cars, lang)
       }
       if (!text.trim()) throw Object.assign(new Error('any'), { code: 'any' })
       onText(text)

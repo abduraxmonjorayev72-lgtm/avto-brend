@@ -33,7 +33,7 @@ export default function Compare() {
               <tr><th></th>{list.map((c) => (
                 <th key={c.id}>
                   <img src={c.img} alt="" />
-                  <div className="cmp-name">{c.model}<button onClick={() => toggleCmp(c.id)}>✕</button></div>
+                  <div className="cmp-name" lang="en">{c.model}<button onClick={() => toggleCmp(c.id)}>✕</button></div>
                 </th>))}</tr>
             </thead>
             <tbody>
