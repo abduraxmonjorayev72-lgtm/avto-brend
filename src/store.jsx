@@ -72,7 +72,7 @@ export function StoreProvider({ children }) {
   const [saleStatus, setSaleStatus] = useState(null)
   const sales = server && saleStatus ? saleStatus : localSale
   // фото из папки rasmlar/<id>/ подставляются автоматически
-  const allCars = useMemo(() => cars.map((c) => ({ ...withFolderPhotos(c), sale: sales[c.id] || 'sale' })), [cars, sales])
+  const allCars = useMemo(() => cars.map((c) => ({ ...withFolderPhotos(/^cars\/[\w-]+\.svg$/.test(c.img) ? { ...c, img: c.img.replace(/\.svg$/, '.jpg') } : c), sale: sales[c.id] || 'sale' })), [cars, sales])
   const carsShown = useMemo(() => allCars.filter((c) => c.sale !== 'sold'), [allCars])
   const setCarSale = async (id, status, name = '') => {
     if (server) {

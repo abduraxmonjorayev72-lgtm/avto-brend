@@ -422,3 +422,7 @@ select.input option { background: var(--paper); color: var(--ink); }
 /* подвал: несколько телефонов — в строку с переносом, удобно нажимать пальцем */
 .ftr-phones { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 6px 0; font-weight: 700; }
 .ftr-phones a { padding: 4px 0; }
+
+/* namunaviy foto muallifi (CC litsenziya talabi) */
+.photo-credit { margin: 8px 2px 0; font-size: 12px; line-height: 1.4; color: var(--ink-2); opacity: .8 }
+.photo-credit a { color: inherit; text-decoration: underline }

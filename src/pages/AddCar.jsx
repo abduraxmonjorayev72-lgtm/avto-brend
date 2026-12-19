@@ -119,7 +119,7 @@ function AddCarForm({ id }) {
             <label className="fld">{t.car.engine}<input className="input" value={f.engine} onChange={set('engine')} /></label>
             <label className="fld">{t.car.hp}<input className="input" type="number" value={f.hp} onChange={set('hp')} /></label>
             <label className="fld">{t.car.color}
-              <select className="input" value={f.color} onChange={set('color')}>{['black', 'white', 'silver', 'red', 'blue'].map((c) => <option key={c} value={c}>{t.car[c]}</option>)}</select>
+              <select className="input" value={f.color} onChange={set('color')}>{['black', 'white', 'silver', 'red', 'blue', 'green'].map((c) => <option key={c} value={c}>{t.car[c]}</option>)}</select>
             </label>
           </div>
           <div className="row3">

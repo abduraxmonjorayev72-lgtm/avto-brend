@@ -7,6 +7,7 @@ import { useStore, usd, uzs, photos, cityOf } from '../store'
 import Calculator from '../components/Calculator'
 import CarCard from '../components/CarCard'
 import { saleT } from '../sale'
+import { PHOTO_CREDITS } from '../data/photoCredits'
 
 export default function CarPage() {
   const { id } = useParams()
@@ -29,6 +30,7 @@ export default function CarPage() {
   ]
   const pics = photos(car)
   const cur = pics[Math.min(shot, pics.length - 1)] || car.img
+  const credit = cur === `cars/${car.id}.jpg` && PHOTO_CREDITS[car.id]
   const others = cars.filter((c) => c.id !== car.id && c.body === car.body).slice(0, 3)
 
   return (
@@ -48,6 +50,11 @@ export default function CarPage() {
                 </>
               )}
             </div>
+            {credit && (
+              <p className="photo-credit">
+                {{ uz: 'Namunaviy foto', ru: 'Фото для примера', en: 'Sample photo' }[lang]}: {credit.by} · <a href={credit.url} target="_blank" rel="noopener noreferrer">{credit.lic}, Wikimedia Commons</a>
+              </p>
+            )}
             {pics.length > 1 && (
               <div className="dg-thumbs">
                 {pics.map((src, i) => (
